@@ -55,6 +55,10 @@ After downloading the application, extract the files and run the executable file
 
 Note that Windows Defender may block the application from running. To run the application, click on "More info" and then "Run anyway".
 
+### Updated Version (v1.1)
+An updated version with improved color detection is available here:
+https://drive.google.com/file/d/1o9pinZ4IV0nEDJthTqOfF5g0nX4wpUhr/view?usp=drive_link
+
 ## Usage
 
 ![image](https://github.com/femartip/Detection_Microfibers_APP/assets/99536660/81a4f3b7-5168-4983-8f10-b1a74572c697)

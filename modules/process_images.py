@@ -94,7 +94,13 @@ class ProcessingImagesWindow(Load_Window):
     """
     # Function that gets the closest primary color to the given rgb color 
     def closest_simple_color(self, requested_color):
-        simple_colors = {'red': (255, 0, 0),'yellow': (255, 255, 0),'green': (0, 255, 0),'blue': (0, 0, 255),'orange': (255, 165, 0),'black': (0, 0, 0)} 
+        simple_colors = {'red': (255, 0, 0),
+                         'yellow': (255, 255, 0),
+                         'green': (0, 255, 0),
+                         'blue': (0, 0, 255),
+                         'orange': (255, 165, 0),
+                         'black': (0, 0, 0),
+                         'white': (255, 255, 255)} 
         min_dist = float('inf')
         closest_color = None
         
@@ -136,18 +142,37 @@ class ProcessingImagesWindow(Load_Window):
     # Step 3: Extract the primary color name
     def get_primary_color_name(self, image_bgr, mask):
         roi = cv2.bitwise_and(image_bgr, image_bgr, mask=mask)
-        #cv2.imshow("roi", roi)
+        image_hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+
+        valid_mask_pixels = np.any(image_hsv != [0, 0, 0], axis=-1)
+        fiber_pixels = image_hsv[valid_mask_pixels]
+
+        mean_s = np.mean(fiber_pixels[:, 1])
+        mean_v = np.mean(fiber_pixels[:, 2])
+
+        #if mean_v < 40:
+        #    return "black"
+        
+        #if mean_s < 40:
+        #    return "transparent"
+        
+        if mean_v > 160 and mean_s < 30:
+            return "transparent"
+        
+        # Otherwise we assume the fiber does have one of the original colors
         image_hls = cv2.cvtColor(roi, cv2.COLOR_BGR2HLS)
-        non_black_pixels_mask = np.any(image_hls != [0, 0, 0], axis=-1)
-        image_hls = image_hls[non_black_pixels_mask]
+        image_hls = image_hls[valid_mask_pixels]
 
         dominant_color = self.get_dominant_color(image_hls)
-        dominant_hls_image = np.full((1,1,3), dominant_color, dtype=np.uint8)
+        dominant_hls_image = np.full((1, 1, 3), dominant_color, dtype=np.uint8)
         dominant_rgb = cv2.cvtColor(dominant_hls_image, cv2.COLOR_HLS2RGB).reshape((3,))
 
         color_name = self.closest_simple_color(dominant_rgb)
         
+        if color_name == "white":
+            return "transparent"
         return color_name
+    ############################################################################################
 
     # GET MASK SIZE
     ############################################################################################
