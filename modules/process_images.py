@@ -149,12 +149,6 @@ class ProcessingImagesWindow(Load_Window):
 
         mean_s = np.mean(fiber_pixels[:, 1])
         mean_v = np.mean(fiber_pixels[:, 2])
-
-        #if mean_v < 40:
-        #    return "black"
-        
-        #if mean_s < 40:
-        #    return "transparent"
         
         if mean_v > 160 and mean_s < 30:
             return "transparent"
@@ -176,7 +170,6 @@ class ProcessingImagesWindow(Load_Window):
 
     # GET MASK SIZE
     ############################################################################################
-    #Medida de un pixel en microm segun escala
     def scale_to_ppx(self, scale: str, model: str):
         if model == "Glass Filter":
             if scale == "200":
